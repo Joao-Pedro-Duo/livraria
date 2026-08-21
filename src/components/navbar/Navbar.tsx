@@ -1,55 +1,60 @@
-import { ShoppingCartIcon, UserIcon } from "@phosphor-icons/react";
+import { ListIcon, ShoppingCartIcon, SignOutIcon, UserIcon, XIcon } from "@phosphor-icons/react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
+  const [menuAberto, setMenuAberto] = useState(false);
+
   return (
-    <header className="bg-white border-b border-slate-200 w-full top-0 sticky z-50">
-      <div className="flex justify-between items-center w-full px-4 md:px-8 py-2 max-w-7xl mx-auto">
-        {/* Brand Logo */}
-        <div className="flex items-center gap-2">
+    <header className="fixed top-0 w-full z-50 border-b border-slate-200 shadow-sm bg-white/75 backdrop-blur-md">
+      <nav className="flex items-center justify-between px-4 md:px-8 py-3 max-w-7xl mx-auto">
+        {/* Marca */}
+        <Link to="/home" className="flex items-center active:scale-95 transition-transform" onClick={() => setMenuAberto(false)}>
           <img
             alt="Livraria Online Logo"
-            className="h-16 w-auto"
+            className="h-10 md:h-12 w-auto"
             src="https://ik.imagekit.io/vzr6ryejm/livraria/logo_livraria.svg"
           />
+        </Link>
+
+        {/* Links de navegação (Desktop) */}
+        <div className="hidden md:flex items-center gap-2">
+          <Link to="/home" className="px-3 py-1 text-slate-600 hover:text-blue-600 transition-colors">Home</Link>
+          <Link to="/produtos" className="px-3 py-1 text-slate-600 hover:text-blue-600 transition-colors">Produtos</Link>
+          <Link to="/categorias" className="px-3 py-1 text-slate-600 hover:text-blue-600 transition-colors">Categorias</Link>
         </div>
 
-        {/* Navigation Links */}
-        <nav className="hidden md:flex gap-6 items-center">
-          <a
-            className="text-slate-800 hover:text-blue-700 hover:underline transition-colors text-base"
-            href="#"
-          >
-            Home
-          </a>
-          <a
-            className="text-slate-800 hover:text-blue-700 hover:underline transition-colors text-base"
-            href="#"
-          >
-            Produtos
-          </a>
-          <a
-            className="text-slate-800 hover:text-blue-700 hover:underline transition-colors text-base"
-            href="#"
-          >
-            Categorias
-          </a>
-        </nav>
-
-        {/* Trailing Icons */}
-        <div className="flex items-center gap-4">
+        {/* Ícones + hambúrguer */}
+        <div className="flex items-center gap-1">
+          <Link to='' className="text-blue-700 hover:bg-slate-100 transition-colors p-2 rounded-full" aria-label="Carrinho de compras">
+            <ShoppingCartIcon size={22} />
+          </Link>
+          <Link to='' className="hidden sm:inline-flex text-blue-700 hover:bg-slate-100 transition-colors p-2 rounded-full" aria-label="Minha conta">
+            <UserIcon size={22} />
+          </Link>
+          <Link
+						to=''
+						className="sm:inline-flex text-blue-700 hover:bg-slate-100 transition-colors p-2 rounded-full"
+						aria-label="Sair"
+					>
+						<SignOutIcon size={22} />
+					</Link>
           <button
-            className="text-blue-700 hover:bg-slate-100 transition-all p-1 rounded-full"
-            aria-label="Carrinho de compras"
+            className="md:hidden text-slate-600 p-2"
+            onClick={() => setMenuAberto((open) => !open)}
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
           >
-            <ShoppingCartIcon size={24} />
-          </button>
-          <button
-            className="text-blue-700 hover:bg-slate-100 transition-all p-1 rounded-full"
-            aria-label="Minha conta"
-          >
-            <UserIcon size={24} />
+            {menuAberto ? <XIcon size={26} /> : <ListIcon size={26} />}
           </button>
         </div>
+      </nav>
+
+      {/* Links de navegação (Mobile) */}
+      <div className={`${menuAberto ? "flex" : "hidden"} md:hidden flex-col gap-1 border-t border-slate-200 px-4 py-3`}>
+        <Link to="/home" className="px-3 py-1 text-slate-600 hover:text-blue-600 transition-colors" onClick={() => setMenuAberto(false)}>Home</Link>
+        <Link to="/produtos" className="px-3 py-1 text-slate-600 hover:text-blue-600 transition-colors" onClick={() => setMenuAberto(false)}>Produtos</Link>
+        <Link to="/categorias" className="px-3 py-1 text-slate-600 hover:text-blue-600 transition-colors" onClick={() => setMenuAberto(false)}>Categorias</Link>
       </div>
     </header>
   );
