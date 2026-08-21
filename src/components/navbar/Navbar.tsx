@@ -1,13 +1,26 @@
 import { ListIcon, ShoppingCartIcon, SignOutIcon, UserIcon, XIcon } from "@phosphor-icons/react";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useContext, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { AuthContext } from "../../contexts/AuthContext";
 
 export default function Navbar() {
+
   const [menuAberto, setMenuAberto] = useState(false);
+
+  const navigate = useNavigate();
+
+  const { handleLogout } = useContext(AuthContext);
+
+  function logout() {
+    handleLogout();
+    alert("Usuário desconectado com sucesso!")
+    navigate("/");
+  }
 
   return (
     <header className="fixed top-0 w-full z-50 border-b border-slate-200 shadow-sm bg-white/75 backdrop-blur-md">
       <nav className="flex items-center justify-between px-4 md:px-8 py-3 max-w-7xl mx-auto">
+
         {/* Marca */}
         <Link to="/home" className="flex items-center active:scale-95 transition-transform" onClick={() => setMenuAberto(false)}>
           <img
@@ -33,6 +46,7 @@ export default function Navbar() {
             <UserIcon size={22} />
           </Link>
           <Link
+            onClick={logout}
 						to=''
 						className="sm:inline-flex text-blue-700 hover:bg-slate-100 transition-colors p-2 rounded-full"
 						aria-label="Sair"

@@ -10,28 +10,31 @@ import DeletarCategoria from "./components/categoria/deletarcategoria/DeletarCat
 import DeletarProduto from "./components/produto/deletarproduto/DeletarProduto";
 import Login from "./pages/login/Login";
 import Cadastro from "./pages/cadastro/Cadastro";
+import { AuthProvider } from "./contexts/AuthContext";
 
 
 function App() {
   return (
     <div className="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
-      <BrowserRouter>
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Login />} />
-          <Route path="/home" element={<Home />} />
-          <Route path="/cadastro" element={<Cadastro />} />
-          <Route path="/categorias" element={<ListaCategorias/>} />
-          <Route path="/cadastrarcategoria" element={<FormCategoria/>} />
-          <Route path="/editarcategoria/:id" element={<FormCategoria/>} />
-          <Route path="/deletarcategoria/:id" element={<DeletarCategoria/>} />
-          <Route path="/produtos" element={<ListaProdutos/>} />
-          <Route path="/cadastrarproduto" element={<FomrProduto/>} />
-          <Route path="/editarproduto/:id" element={<FomrProduto/>} />
-          <Route path="/deletarproduto/:id" element={<DeletarProduto/>} />
-        </Routes>
-        <Footer />
-      </BrowserRouter>
+      <AuthProvider>
+        <BrowserRouter>
+          <Navbar />
+            <Routes>
+              <Route path="/" element={<Login />} />
+              <Route path="/home" element={<Home />} />
+              <Route path="/cadastro" element={<Cadastro />} />
+              <Route path="/categorias" element={<ListaCategorias/>} />
+              <Route path="/cadastrarcategoria" element={<FormCategoria/>} />
+              <Route path="/editarcategoria/:id" element={<FormCategoria/>} />
+              <Route path="/deletarcategoria/:id" element={<DeletarCategoria/>} />
+              <Route path="/produtos" element={<ListaProdutos/>} />
+              <Route path="/cadastrarproduto" element={<FomrProduto/>} />
+              <Route path="/editarproduto/:id" element={<FomrProduto/>} />
+              <Route path="/deletarproduto/:id" element={<DeletarProduto/>} />
+            </Routes>
+          <Footer />
+        </BrowserRouter>
+      </AuthProvider>
     </div>
   );
 }
