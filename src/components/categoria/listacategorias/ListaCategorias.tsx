@@ -68,7 +68,7 @@ export default function Categorias() {
 
 				{isLoading && (
 					<div className="flex justify-center w-full my-8">
-						<SyncLoader color="#155dfc" size={32} />
+						<SyncLoader color="#155dfc" size={28} />
 					</div>
             	)}
 
